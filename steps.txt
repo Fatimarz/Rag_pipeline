@@ -1,0 +1,4 @@
+step 1: converts pdf into langchain document object(metadata and text)
+step 2: split loaded objects into smaller chunks
+step 3: create embeddings to store data into numerical representation in database and to query data.  
+step 4: creating database
