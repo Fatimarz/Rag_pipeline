@@ -1,12 +1,12 @@
 from langchain_huggingface import HuggingFaceEmbeddings
 
 #step 3: creating embeddings
-def embed(chunks):
-    embedding_model=HuggingFaceEmbeddings(
+def embed():
+    return HuggingFaceEmbeddings(
         model_name="sentence-transformers/all-MiniLM-L6-v2",
-        cache_folder="./models"
+        cache_folder=r"C:\learning\Rag\models",
+        
     )
-    return embedding_model.embed_documents(
-        [chunk.page_content for chunk in chunks]
-    )
-
+    
+if __name__ == "__main__":
+    print(type(embed()))

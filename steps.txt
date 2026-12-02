@@ -1,4 +1,6 @@
-step 1: converts pdf into langchain document object(metadata and text)
-step 2: split loaded objects into smaller chunks
-step 3: create embeddings to store data into numerical representation in database and to query data.  
-step 4: creating database
+- converts pdf into langchain document object(metadata and text)
+- split loaded objects into smaller chunks
+- create embeddings to store text data as vectors along with its corresponding text.  
+- creating database
+- vector store (faiss/chorma etc) compares vector between user query and data stored and find the closest chunks
+- LLM model takes those chunks as context then use to generate response

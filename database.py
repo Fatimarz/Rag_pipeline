@@ -1,38 +1,30 @@
-from langchain_chroma import Chroma
+import os
+from langchain_community.vectorstores import FAISS
 from embeddings import embed
-from langchain_core.documents import Document
 
-CHROMA_PATH="chroma"
-DATA_PATH="data"
+FAISS_PATH = "faiss_index"
 
-
-def add_to_chroma(chunks: list[Document]):
-    db=Chroma(
-        persist_directory=CHROMA_PATH, embedding_function=embed()
-    )
-
-    #calculate page IDs
-    chunk_with_ids=calculate_chunk_ids(chunks)
-
-    #add or update documents
-    existing_items=db.get(include=[]) 
-    existing_ids=set(existing_items['ids'])
-    print(f'Number of existing documents in database: {len(existing_ids)}')
-
-    #only add documents that dont exist in db
-    new_chunks=[]
-    for chunk in chunk_with_ids:
-        if chunk.metadata['id'] not in existing_ids:
-            new_chunks.append(chunk)
-
-    if len(new_chunks):
-        print(f'Adding new documents: {len(new_chunks)}')
-        new_chunk_ids=[chunk.metadata['id'] for chunk in new_chunks]
-        db.add_documents(new_chunks, ids=new_chunk_ids)
-        db.persist()
+def add_to_chroma(chunks):  # same name, so main.py stays unchanged
+    chunks = calculate_chunk_ids(chunks)
+    emb = embed()
+    if os.path.exists(FAISS_PATH):
+        db = FAISS.load_local(FAISS_PATH, emb, allow_dangerous_deserialization=True)
+        existing = set(db.docstore._dict.keys())
     else:
-        print('no new documents to add !!!')
+        db, existing = None, set()
+    print(f"Existing documents: {len(existing)}")
+    new = [c for c in chunks if c.metadata["id"] not in existing]
+    if not new:
+        print("No new documents to add!"); return
+    ids = [c.metadata["id"] for c in new]
+    if db is None:
+        db = FAISS.from_documents(new, emb, ids=ids)
+    else:
+        db.add_documents(new, ids=ids)
+    db.save_local(FAISS_PATH)
+    print(f"Added {len(new)} documents")
 
+# keep your calculate_chunk_ids function below, unchanged
 
 def calculate_chunk_ids(chunks):
     last_page_id=None

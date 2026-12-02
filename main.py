@@ -2,13 +2,17 @@ from loader import load_documents
 from split import split_documents
 from embeddings import embed
 from database import add_to_chroma
+import os
+from query import ask
+
+os.environ["HF_HUB_OFFLINE"] = "1"
 
 documents=load_documents('data/')
-#print(documents)
 chunks=split_documents(documents)
-#print(chunks[0])
-text_embeddings=embed(chunks)
-#print(text_embeddings)
-add_to_chroma(text_embeddings)
+add_to_chroma(chunks)
+user_query=input('Ask anything: ')
+while True: 
+    ask(user_query)
+
 
 
