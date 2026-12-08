@@ -4,3 +4,5 @@
 - creating database
 - vector store (faiss/chorma etc) compares vector between user query and data stored and find the closest chunks
 - LLM model takes those chunks as context then use to generate response
+- unit tests: check the code behavior so it shouldn't break
+- eval test: checks llm with questions having known response 

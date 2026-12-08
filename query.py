@@ -29,14 +29,19 @@ Standalone question:"""
 def ask(user_query):
     question = rewrite(user_query)
     docs = db.similarity_search(question, k=8)
+    docs += [d for d in db.docstore._dict.values() if d.metadata["id"] in ("data\\attention.pdf:0:0", "data\\attention.pdf:0:1")]
     context = "\n\n---\n\n".join(d.page_content for d in docs)
-    prompt = f"""Answer using only the context below covering every relevant point. If the answer isn't there, say you don't know.
-
+    prompt = f"""The context contains excerpts from the user's paper. "This paper" or "the article" means that document. Never say it isn't provided.
+Answer using only the context below covering every relevant point. If the answer isn't there, say you don't know.
 Context:
 {context}
 
 Question: {question}"""
-    answer = llm.invoke(prompt).content
-    print(answer)
+    answer = ""
+    for chunk in llm.stream(prompt):
+        print(chunk.content, end="", flush=True)
+        answer += chunk.content
+    print()
     print("Sources:", {d.metadata["id"] for d in docs})
+    print(f'Rewritten question {question}')
     history.append((user_query, answer)) #append user question and response in history
