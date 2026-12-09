@@ -1,30 +1,16 @@
 import os
+import hashlib
+from pathlib import Path
 from langchain_community.vectorstores import FAISS
 from embeddings import embed
+from split import split_documents
+from loader import load_documents
 
 FAISS_PATH = "faiss_index"
 
-def add_to_chroma(chunks):  # same name, so main.py stays unchanged
-    chunks = calculate_chunk_ids(chunks)
-    emb = embed()
-    if os.path.exists(FAISS_PATH):
-        db = FAISS.load_local(FAISS_PATH, emb, allow_dangerous_deserialization=True)
-        existing = set(db.docstore._dict.keys())
-    else:
-        db, existing = None, set()
-    print(f"Existing documents: {len(existing)}")
-    new = [c for c in chunks if c.metadata["id"] not in existing]
-    if not new:
-        print("No new documents to add!"); return
-    ids = [c.metadata["id"] for c in new]
-    if db is None:
-        db = FAISS.from_documents(new, emb, ids=ids)
-    else:
-        db.add_documents(new, ids=ids)
-    db.save_local(FAISS_PATH)
-    print(f"Added {len(new)} documents")
-
-# keep your calculate_chunk_ids function below, unchanged
+#takes pdf and convert into hash
+def file_hash(pdf_path):
+    return hashlib.sha256(Path(pdf_path).read_bytes()).hexdigest()[:16]
 
 def calculate_chunk_ids(chunks):
     last_page_id=None
@@ -50,6 +36,16 @@ def calculate_chunk_ids(chunks):
         chunk.metadata['id']=chunk_id
         
     return chunks
+
+#checks for folder if it exists, return it else, create chunks split embed it and save in local folder 
+def get_index(pdf_path, emb, index_root="indexes"):
+    folder = Path(index_root) / file_hash(pdf_path)
+    if folder.exists():
+        return FAISS.load_local(str(folder), emb, allow_dangerous_deserialization=True)
+    chunks = calculate_chunk_ids(split_documents(load_documents(pdf_path)))
+    db = FAISS.from_documents(chunks, emb, ids=[c.metadata["id"] for c in chunks])
+    db.save_local(str(folder))
+    return db
 
 
 

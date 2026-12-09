@@ -26,7 +26,7 @@ Question: {question}
 Standalone question:"""
     return llm.invoke(prompt).content.strip()
 
-def ask(user_query):
+def ask(db, user_query):
     question = rewrite(user_query)
     docs = db.similarity_search(question, k=8)
     docs += [d for d in db.docstore._dict.values() if d.metadata["id"] in ("data\\attention.pdf:0:0", "data\\attention.pdf:0:1")]
