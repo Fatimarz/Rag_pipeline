@@ -1,0 +1,12 @@
+[
+ {"id": 1, "type": "fact", "question": "My Mac won't start. How long should I hold the power button to shut it down?", "expected_text": "about 8 to 10 seconds"},
+ {"id": 2, "type": "fact", "question": "What does the orange light on the charger connector mean?", "expected_text": "amber light indicates that the battery is"},
+ {"id": 3, "type": "fact", "question": "How many digits is the migration passcode?", "expected_text": "six-digit passcode"},
+ {"id": 4, "type": "fact", "question": "At what temperature should I store the laptop for a long time?", "expected_text": "ideally, 71"},
+ {"id": 5, "type": "fact", "question": "How far can the display be opened?", "expected_text": "open past 125 degrees"},
+ {"id": 6, "type": "fact", "question": "How do I start Apple Hardware Test?", "expected_text": "holding down the D key"},
+ {"id": 7, "type": "fact", "question": "What free support and warranty come with the computer?", "expected_text": "90 days of technical support and one year"},
+ {"id": 8, "type": "fact", "question": "How should I clean the screen?", "expected_text": "cleaning cloth that came with your MacBook Air"},
+ {"id": 9, "type": "unanswerable", "question": "How much RAM does this MacBook Air have?", "expected_text": ""},
+ {"id": 10, "type": "unanswerable", "question": "What is the price of the MacBook Air SuperDrive?", "expected_text": ""}
+]

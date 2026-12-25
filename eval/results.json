@@ -1,0 +1,539 @@
+[
+  {
+    "id": 1,
+    "type": "fact",
+    "question": "What BLEU score did the big Transformer get on WMT 2014 English-to-German?",
+    "expected_text": "28.4",
+    "reference_answer": "28.4 BLEU",
+    "answer": "The big Transformer model achieved a new state-of-the-art BLEU score of 28.4 on the WMT 2014 English-to-German translation task.",
+    "sources": [
+      "data/attention.pdf:7:1",
+      "data/attention.pdf:0:1",
+      "data/attention.pdf:7:0",
+      "data/attention.pdf:8:2",
+      "data/attention.pdf:7:4",
+      "data/attention.pdf:8:0",
+      "data/attention.pdf:7:2",
+      "data/attention.pdf:6:3"
+    ],
+    "rewritten": "What BLEU score did the big Transformer get on WMT 2014 English-to-German?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 2,
+    "type": "fact",
+    "question": "What BLEU score did the big Transformer get on WMT 2014 English-to-French?",
+    "expected_text": "41.0",
+    "reference_answer": "41.0 BLEU",
+    "answer": "The big Transformer model achieved a BLEU score of 41.0 on the WMT 2014 English-to-French translation task.",
+    "sources": [
+      "data/attention.pdf:0:1",
+      "data/attention.pdf:7:1",
+      "data/attention.pdf:7:0",
+      "data/attention.pdf:8:2",
+      "data/attention.pdf:7:4",
+      "data/attention.pdf:7:2",
+      "data/attention.pdf:8:0",
+      "data/attention.pdf:6:3"
+    ],
+    "rewritten": "What BLEU score did the big Transformer get on WMT 2014 English-to-French?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 3,
+    "type": "fact",
+    "question": "What hardware was used to train the models?",
+    "expected_text": "P100",
+    "reference_answer": "8 NVIDIA P100 GPUs",
+    "answer": "According to the context, the models were trained on one machine with 8 NVIDIA P100 GPUs.",
+    "sources": [
+      "data/attention.pdf:8:3",
+      "data/attention.pdf:1:2",
+      "data/attention.pdf:2:0",
+      "data/attention.pdf:6:2",
+      "data/attention.pdf:1:4",
+      "data/attention.pdf:1:5",
+      "data/attention.pdf:7:3",
+      "data/attention.pdf:6:1"
+    ],
+    "rewritten": "What hardware was used to train the models?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 4,
+    "type": "fact",
+    "question": "How long did it take to train the base model?",
+    "expected_text": "12 hours",
+    "reference_answer": "About 12 hours (100,000 steps)",
+    "answer": "According to the context, the training time for the base models was 12 hours.",
+    "sources": [
+      "data/attention.pdf:6:3",
+      "data/attention.pdf:6:2",
+      "data/attention.pdf:7:2",
+      "data/attention.pdf:7:1",
+      "data/attention.pdf:9:2",
+      "data/attention.pdf:0:2",
+      "data/attention.pdf:1:2",
+      "data/attention.pdf:5:1"
+    ],
+    "rewritten": "How long did it take to train the base model?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 5,
+    "type": "fact",
+    "question": "How long did it take to train the big model?",
+    "expected_text": "3.5 days",
+    "reference_answer": "3.5 days (300,000 steps)",
+    "answer": "According to the context, training took 3.5 days on 8 P100 GPUs for the big transformer model (Transformer (big) in Table 2).",
+    "sources": [
+      "data/attention.pdf:6:3",
+      "data/attention.pdf:6:2",
+      "data/attention.pdf:7:2",
+      "data/attention.pdf:0:2",
+      "data/attention.pdf:7:1",
+      "data/attention.pdf:9:2",
+      "data/attention.pdf:1:1",
+      "data/attention.pdf:6:0"
+    ],
+    "rewritten": "How long did it take to train the big model?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 6,
+    "type": "fact",
+    "question": "Which optimizer was used and with what beta values?",
+    "expected_text": "0.98",
+    "reference_answer": "Adam with beta1 = 0.9, beta2 = 0.98, epsilon = 10^-9",
+    "answer": "The Adam optimizer was used with \u03b21 = 0.9, \u03b22 = 0.98, and \u03f5 = 10\u22129.",
+    "sources": [
+      "data/attention.pdf:6:3",
+      "data/attention.pdf:7:2",
+      "data/attention.pdf:7:4",
+      "data/attention.pdf:0:3",
+      "data/attention.pdf:6:1",
+      "data/attention.pdf:3:1",
+      "data/attention.pdf:9:4",
+      "data/attention.pdf:1:0"
+    ],
+    "rewritten": "Which optimizer was used and with what beta values?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 7,
+    "type": "fact",
+    "question": "How many warmup steps were used in the learning rate schedule?",
+    "expected_text": "4000",
+    "reference_answer": "4000 warmup steps",
+    "answer": "The context states that \"We varied the learning rate over the course of training, according to the formula: lrate = d\u22120.5 model \u00b7 min(step_num\u22120.5,step_num\u00b7warmup_steps\u22121.5) (3)\". It also mentions that \"We used warmup_steps = 4000.\"",
+    "sources": [
+      "data/attention.pdf:6:2",
+      "data/attention.pdf:6:3",
+      "data/attention.pdf:7:2",
+      "data/attention.pdf:6:1",
+      "data/attention.pdf:1:5",
+      "data/attention.pdf:1:0",
+      "data/attention.pdf:10:2",
+      "data/attention.pdf:9:2"
+    ],
+    "rewritten": "How many warmup steps were used in the learning rate schedule?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 8,
+    "type": "fact",
+    "question": "How many attention heads does the base model use?",
+    "expected_text": "h = 8",
+    "reference_answer": "8 heads (d_k = d_v = 64)",
+    "answer": "The context doesn't explicitly state how many attention heads the base model uses. However, it mentions that for each of the 8 parallel attention layers (or \"heads\"), the dimensionality is set to dk = dv = dmodel/h = 64, where h = 8. This suggests that the base model uses 8 attention heads.",
+    "sources": [
+      "data/attention.pdf:1:5",
+      "data/attention.pdf:4:0",
+      "data/attention.pdf:7:4",
+      "data/attention.pdf:3:1",
+      "data/attention.pdf:8:2",
+      "data/attention.pdf:3:2",
+      "data/attention.pdf:3:0",
+      "data/attention.pdf:2:0"
+    ],
+    "rewritten": "How many attention heads does the base model use?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 9,
+    "type": "fact",
+    "question": "How many layers do the encoder and decoder each have?",
+    "expected_text": "N = 6",
+    "reference_answer": "6 identical layers each",
+    "answer": "According to the context, both the encoder and decoder each have N = 6 identical layers.",
+    "sources": [
+      "data/attention.pdf:1:5",
+      "data/attention.pdf:2:0",
+      "data/attention.pdf:6:0",
+      "data/attention.pdf:5:2",
+      "data/attention.pdf:4:2",
+      "data/attention.pdf:5:4",
+      "data/attention.pdf:4:1",
+      "data/attention.pdf:8:2"
+    ],
+    "rewritten": "How many layers do the encoder and decoder each have?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 10,
+    "type": "fact",
+    "question": "What is the model dimension d_model in the base model?",
+    "expected_text": "512",
+    "reference_answer": "512",
+    "answer": "The model dimension dmodel = 512 for the base model.",
+    "sources": [
+      "data/attention.pdf:2:0",
+      "data/attention.pdf:1:5",
+      "data/attention.pdf:8:0",
+      "data/attention.pdf:5:0",
+      "data/attention.pdf:6:0",
+      "data/attention.pdf:4:3",
+      "data/attention.pdf:1:2",
+      "data/attention.pdf:4:0"
+    ],
+    "rewritten": "What is the model dimension d_model in the base model?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 11,
+    "type": "fact",
+    "question": "What value of label smoothing was used?",
+    "expected_text": "label smoothing",
+    "reference_answer": "0.1",
+    "answer": "The value of label smoothing used is \u03f5ls = 0.1 [30].",
+    "sources": [
+      "data/attention.pdf:7:0",
+      "data/attention.pdf:2:0",
+      "data/attention.pdf:6:3",
+      "data/attention.pdf:7:2",
+      "data/attention.pdf:8:1",
+      "data/attention.pdf:7:4",
+      "data/attention.pdf:3:0",
+      "data/attention.pdf:6:0"
+    ],
+    "rewritten": "What value of label smoothing was used?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 12,
+    "type": "fact",
+    "question": "What beam size and length penalty were used during inference?",
+    "expected_text": "beam size",
+    "reference_answer": "Beam size 4 and length penalty 0.6",
+    "answer": "The beam size used during inference was 4, and the length penalty \u03b1 was 0.6 [31].",
+    "sources": [
+      "data/attention.pdf:7:2",
+      "data/attention.pdf:6:1",
+      "data/attention.pdf:6:2",
+      "data/attention.pdf:6:0",
+      "data/attention.pdf:5:4",
+      "data/attention.pdf:1:3",
+      "data/attention.pdf:7:4",
+      "data/attention.pdf:3:1"
+    ],
+    "rewritten": "What beam size and length penalty were used during inference?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 13,
+    "type": "fact",
+    "question": "How large was the English-German training dataset and what vocabulary was used?",
+    "expected_text": "4.5 million",
+    "reference_answer": "About 4.5 million sentence pairs, byte-pair encoding, shared vocabulary of about 37000 tokens",
+    "answer": "The standard WMT 2014 English-German dataset consisted of about 4.5 million sentence pairs, with a shared source-target vocabulary of about 37000 tokens using byte-pair encoding.",
+    "sources": [
+      "data/attention.pdf:6:1",
+      "data/attention.pdf:6:2",
+      "data/attention.pdf:9:2",
+      "data/attention.pdf:7:0",
+      "data/attention.pdf:10:2",
+      "data/attention.pdf:6:3",
+      "data/attention.pdf:8:0",
+      "data/attention.pdf:8:2"
+    ],
+    "rewritten": "How large was the English-German training dataset and what vocabulary was used?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 14,
+    "type": "multi_chunk",
+    "question": "How does the paper encode the position of tokens, and why is it needed?",
+    "expected_text": "sine and cosine",
+    "reference_answer": "Sine and cosine positional encodings are added to the embeddings because the model has no recurrence or convolution to know order",
+    "answer": "The paper adds \"positional encodings\" to the input embeddings at the 5th position (y1,...,ym) of symbols one element at a time. This is done because, in order for the model to make use of the relative or absolute position of the tokens in the sequence, we must inject some information about the position of the tokens into the input embeddings.",
+    "sources": [
+      "data/attention.pdf:2:0",
+      "data/attention.pdf:6:0",
+      "data/attention.pdf:4:4",
+      "data/attention.pdf:1:5",
+      "data/attention.pdf:3:1",
+      "data/attention.pdf:1:0",
+      "data/attention.pdf:1:4",
+      "data/attention.pdf:4:3"
+    ],
+    "rewritten": "How does the paper encode the position of tokens, and why is it needed?",
+    "refused": false,
+    "has_expected": false
+  },
+  {
+    "id": 15,
+    "type": "multi_chunk",
+    "question": "What is scaled dot-product attention and why is the scaling used?",
+    "expected_text": "Scaled Dot-Product Attention",
+    "reference_answer": "Softmax of QK^T divided by sqrt(d_k), to stop large dot products pushing softmax into tiny-gradient regions",
+    "answer": "According to the context, Scaled Dot-Product Attention is an attention function that computes the output as a weighted sum of values, where the weight assigned to each value is computed by a compatibility function of the query with the corresponding key.\n\nThe scaling factor is used to prevent the dot products from growing too large in magnitude, which can cause the softmax function to have extremely small gradients. This is because for larger values of dk, the dot products grow large in magnitude, pushing the softmax function into regions where it has small gradients. By scaling the dot products by 1/\u221adk, the dot products are reduced in size, and the softmax function is able to converge more smoothly.\n\nIn other words, the scaling factor helps to prevent the vanishing or exploding gradient problem that can occur when dealing with large values of dk.",
+    "sources": [
+      "data/attention.pdf:3:0",
+      "data/attention.pdf:3:1",
+      "data/attention.pdf:4:2",
+      "data/attention.pdf:2:2",
+      "data/attention.pdf:2:1",
+      "data/attention.pdf:0:2",
+      "data/attention.pdf:6:1",
+      "data/attention.pdf:1:1"
+    ],
+    "rewritten": "What is scaled dot-product attention and why is the scaling used?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 16,
+    "type": "multi_chunk",
+    "question": "What are the two sub-layers in each encoder layer?",
+    "expected_text": "fully connected feed-forward network",
+    "reference_answer": "fully connected feed-forward network, each with residual connection and layer norm",
+    "answer": "According to the context, the two sub-layers in each encoder layer are:\n\n1. A multi-head self-attention mechanism\n2. A simple, position-wise fully connected feed-forward network.",
+    "sources": [
+      "data/attention.pdf:1:5",
+      "data/attention.pdf:2:0",
+      "data/attention.pdf:4:2",
+      "data/attention.pdf:6:0",
+      "data/attention.pdf:6:1",
+      "data/attention.pdf:5:4",
+      "data/attention.pdf:6:4",
+      "data/attention.pdf:8:2"
+    ],
+    "rewritten": "What are the two sub-layers in each encoder layer?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 17,
+    "type": "multi_chunk",
+    "question": "Why does the paper argue self-attention is better than recurrent layers?",
+    "expected_text": "path length",
+    "reference_answer": "Lower per-layer complexity for typical n < d, more parallelization, and shorter paths between long-range dependencies",
+    "answer": "The context doesn't explicitly state why the paper argues that self-attention is better than recurrent layers. However, it mentions that one of the motivating factors for using self-attention is that attention mechanisms have become an integral part of compelling sequence modeling and translation models in various tasks, allowing modeling of dependencies without regard to their distance in the input or output sequences.\n\nAdditionally, the paper states that self-attention allows for significantly more parallelization and can reach a new state of the art in translation quality after being trained for as little as twelve hours on eight P100 GPUs. This suggests that the paper's argument is based on the ability of self-attention to improve computational performance and speed up training, rather than solely on theoretical advantages over recurrent layers.\n\nIt's also worth noting that the paper mentions that one of the desiderata they consider when designing their model is \"the amount of computation that can be parallelized, as measured by the minimum number of sequential operations required.\" This suggests that the paper's argument is based on the practical benefits of self-attention in terms of computational efficiency.",
+    "sources": [
+      "data/attention.pdf:3:1",
+      "data/attention.pdf:5:4",
+      "data/attention.pdf:5:2",
+      "data/attention.pdf:1:1",
+      "data/attention.pdf:6:1",
+      "data/attention.pdf:8:2",
+      "data/attention.pdf:6:0",
+      "data/attention.pdf:5:3"
+    ],
+    "rewritten": "Why does the paper argue self-attention is better than recurrent layers?",
+    "refused": false,
+    "has_expected": false
+  },
+  {
+    "id": 18,
+    "type": "summary",
+    "question": "Summarize this paper in one sentence.",
+    "expected_text": "based solely on attention mechanisms",
+    "reference_answer": "It introduces the Transformer, a sequence model based solely on attention that removes recurrence and convolutions and gets better translation results with less training time",
+    "answer": "The paper proposes the Transformer model architecture, which eschews recurrence and instead relies entirely on an attention mechanism to draw global dependencies between input and output positions, allowing for significantly more parallelization and improved translation quality.",
+    "sources": [
+      "data/attention.pdf:0:2",
+      "data/attention.pdf:6:0",
+      "data/attention.pdf:10:1",
+      "data/attention.pdf:9:3",
+      "data/attention.pdf:1:1",
+      "data/attention.pdf:10:0",
+      "data/attention.pdf:5:4",
+      "data/attention.pdf:1:2"
+    ],
+    "rewritten": "Summarize this paper in one sentence.",
+    "refused": false,
+    "has_expected": false
+  },
+  {
+    "id": 19,
+    "type": "summary",
+    "question": "What are the main contributions of this paper?",
+    "expected_text": "dispensing with recurrence",
+    "reference_answer": "The Transformer architecture, state-of-the-art BLEU on WMT14 En-De and En-Fr, faster training, and generalization to parsing",
+    "answer": "The main contribution of this paper is that it proposes a new simple network architecture called the Transformer, which eschews recurrence and instead relies entirely on an attention mechanism to draw global dependencies between input and output. This allows for significantly more parallelization and can reach a new state of the art in translation quality after being trained for as little as twelve hours on eight P100 GPUs.",
+    "sources": [
+      "data/attention.pdf:9:2",
+      "data/attention.pdf:0:0",
+      "data/attention.pdf:1:1",
+      "data/attention.pdf:10:1",
+      "data/attention.pdf:3:1",
+      "data/attention.pdf:1:2",
+      "data/attention.pdf:9:3",
+      "data/attention.pdf:10:0"
+    ],
+    "rewritten": "What are the main contributions of this paper?",
+    "refused": false,
+    "has_expected": false
+  },
+  {
+    "id": 20,
+    "type": "summary",
+    "question": "Explain the Transformer architecture briefly.",
+    "expected_text": "encoder and decoder",
+    "reference_answer": "Stacked encoder and decoder layers using multi-head self-attention, feed-forward layers, residual connections and positional encodings",
+    "answer": "The Transformer architecture is a sequence transduction model that relies entirely on self-attention to compute representations of its input and output without using sequence-aligned RNNs or convolution. It follows an encoder-decoder structure with stacked self-attention and point-wise, fully connected layers for both the encoder and decoder. The encoder consists of a stack of N = 6 identical layers, each having two sub-layers: a multi-head self-attention mechanism and a simple, position-wise fully connected feed-forward network. The decoder also has six identical layers, with an additional third sub-layer performing multi-head attention over the output of the encoder stack.",
+    "sources": [
+      "data/attention.pdf:1:4",
+      "data/attention.pdf:1:5",
+      "data/attention.pdf:2:0",
+      "data/attention.pdf:8:2",
+      "data/attention.pdf:1:1",
+      "data/attention.pdf:1:2",
+      "data/attention.pdf:0:1",
+      "data/attention.pdf:0:0"
+    ],
+    "rewritten": "Explain the Transformer architecture briefly.",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 21,
+    "type": "followup",
+    "history": [
+      {
+        "q": "What BLEU score did the big Transformer get on English-to-German?",
+        "a": "28.4 BLEU."
+      }
+    ],
+    "question": "and what about French?",
+    "expected_text": "41.0",
+    "reference_answer": "41.0 BLEU",
+    "answer": "The big Transformer achieved a BLEU score of 41.0 on the WMT 2014 English-to-French translation task.",
+    "sources": [
+      "data/attention.pdf:7:1",
+      "data/attention.pdf:0:1",
+      "data/attention.pdf:7:0",
+      "data/attention.pdf:7:4",
+      "data/attention.pdf:7:2",
+      "data/attention.pdf:6:3",
+      "data/attention.pdf:8:0",
+      "data/attention.pdf:8:2"
+    ],
+    "rewritten": "What BLEU score did the big Transformer get on English-to-French?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 22,
+    "type": "followup",
+    "history": [
+      {
+        "q": "How long did it take to train the base model?",
+        "a": "About 12 hours."
+      }
+    ],
+    "question": "how about the big one?",
+    "expected_text": "3.5 days",
+    "reference_answer": "3.5 days",
+    "answer": "According to the context, the big models were trained for 300,000 steps (3.5 days) on 8 NVIDIA P100 GPUs.",
+    "sources": [
+      "data/attention.pdf:6:3",
+      "data/attention.pdf:6:2",
+      "data/attention.pdf:7:2",
+      "data/attention.pdf:6:0",
+      "data/attention.pdf:7:1",
+      "data/attention.pdf:1:1",
+      "data/attention.pdf:5:3",
+      "data/attention.pdf:1:5"
+    ],
+    "rewritten": "How long did it take to train the bigger or more complex model?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 23,
+    "type": "unanswerable",
+    "question": "Who is Fatima?",
+    "expected_text": null,
+    "reference_answer": "REFUSE",
+    "answer": "There is no mention of a person named Fatima in the provided context.",
+    "sources": [
+      "data/attention.pdf:0:0",
+      "data/attention.pdf:10:2",
+      "data/attention.pdf:9:2",
+      "data/attention.pdf:9:0",
+      "data/attention.pdf:4:3",
+      "data/attention.pdf:8:2",
+      "data/attention.pdf:8:1",
+      "data/attention.pdf:4:2"
+    ],
+    "rewritten": "Who is Fatima?",
+    "refused": false,
+    "has_expected": false
+  },
+  {
+    "id": 24,
+    "type": "unanswerable",
+    "question": "How many parameters does GPT-3 have?",
+    "expected_text": null,
+    "reference_answer": "REFUSE",
+    "answer": "I don't know. There is no mention of GPT-3 in the context provided, and it appears to be discussing a different model architecture (the Transformer).",
+    "sources": [
+      "data/attention.pdf:7:2",
+      "data/attention.pdf:6:2",
+      "data/attention.pdf:3:1",
+      "data/attention.pdf:1:5",
+      "data/attention.pdf:6:3",
+      "data/attention.pdf:5:1",
+      "data/attention.pdf:6:0",
+      "data/attention.pdf:6:1"
+    ],
+    "rewritten": "How many parameters does GPT-3 have?",
+    "refused": true,
+    "has_expected": false
+  },
+  {
+    "id": 25,
+    "type": "unanswerable",
+    "question": "What accuracy did the Transformer get on ImageNet?",
+    "expected_text": null,
+    "reference_answer": "REFUSE",
+    "answer": "There is no mention of the Transformer getting an accuracy on ImageNet in the provided context. The context only discusses the Transformer model's performance on a translation task, specifically English-French machine translation.",
+    "sources": [
+      "data/attention.pdf:7:2",
+      "data/attention.pdf:6:2",
+      "data/attention.pdf:1:5",
+      "data/attention.pdf:0:2",
+      "data/attention.pdf:1:1",
+      "data/attention.pdf:1:4",
+      "data/attention.pdf:6:3",
+      "data/attention.pdf:2:0"
+    ],
+    "rewritten": "What accuracy did the Transformer get on ImageNet?",
+    "refused": false,
+    "has_expected": false
+  }
+]

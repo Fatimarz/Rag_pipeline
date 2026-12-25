@@ -1,0 +1,202 @@
+[
+  {
+    "id": 1,
+    "type": "fact",
+    "question": "My Mac won't start. How long should I hold the power button to shut it down?",
+    "expected_text": "about 8 to 10 seconds",
+    "answer": "According to Chapter 3, Problem, Meet Solution (page 42), if your MacBook Air doesn\u2019t turn on or start up, try shutting it down by pressing and holding the power (\u00ae) button for about 8 to 10 seconds.",
+    "sources": [
+      "data/airmanual.pdf:41:0",
+      "data/airmanual.pdf:40:0",
+      "data/airmanual.pdf:41:2",
+      "data/airmanual.pdf:22:0",
+      "data/airmanual.pdf:71:0",
+      "data/airmanual.pdf:41:1",
+      "data/airmanual.pdf:11:0",
+      "data/airmanual.pdf:21:1"
+    ],
+    "rewritten": "My Mac won't start. How long should I hold the power button to shut it down?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 2,
+    "type": "fact",
+    "question": "What does the orange light on the charger connector mean?",
+    "expected_text": "amber light indicates that the battery is",
+    "answer": "I don't know.",
+    "sources": [
+      "data/airmanual.pdf:10:0",
+      "data/airmanual.pdf:33:1",
+      "data/airmanual.pdf:64:4",
+      "data/airmanual.pdf:69:0",
+      "data/airmanual.pdf:67:0",
+      "data/airmanual.pdf:34:0",
+      "data/airmanual.pdf:74:0",
+      "data/airmanual.pdf:70:2"
+    ],
+    "rewritten": "What does the orange light on the charger connector mean?",
+    "refused": true,
+    "has_expected": false
+  },
+  {
+    "id": 3,
+    "type": "fact",
+    "question": "How many digits is the migration passcode?",
+    "expected_text": "six-digit passcode",
+    "answer": "The context does not specify the exact number of digits in the migration passcode. It only mentions that it is a six-digit passcode displayed in Setup Assistant on your MacBook Air (Chapter 1, #7).",
+    "sources": [
+      "data/airmanual.pdf:17:0",
+      "data/airmanual.pdf:70:1",
+      "data/airmanual.pdf:71:1",
+      "data/airmanual.pdf:16:0",
+      "data/airmanual.pdf:4:0",
+      "data/airmanual.pdf:71:0",
+      "data/airmanual.pdf:69:0",
+      "data/airmanual.pdf:5:0"
+    ],
+    "rewritten": "How many digits is the migration passcode?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 4,
+    "type": "fact",
+    "question": "At what temperature should I store the laptop for a long time?",
+    "expected_text": "ideally, 71",
+    "answer": "According to Chapter 4, \"Last, but Not Least\" (extraction #61), if you are going to store your MacBook Air for an extended period of time, keep it in a cool location (ideally, 71\u00b0 F or 22\u00b0 C).",
+    "sources": [
+      "data/airmanual.pdf:60:0",
+      "data/airmanual.pdf:60:1",
+      "data/airmanual.pdf:59:0",
+      "data/airmanual.pdf:69:0",
+      "data/airmanual.pdf:22:0",
+      "data/airmanual.pdf:57:0",
+      "data/airmanual.pdf:35:0",
+      "data/airmanual.pdf:53:0"
+    ],
+    "rewritten": "At what temperature should I store the laptop for a long time?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 5,
+    "type": "fact",
+    "question": "How far can the display be opened?",
+    "expected_text": "open past 125 degrees",
+    "answer": "The display cannot be forced past 125 degrees.",
+    "sources": [
+      "data/airmanual.pdf:63:0",
+      "data/airmanual.pdf:69:0",
+      "data/airmanual.pdf:28:0",
+      "data/airmanual.pdf:63:1",
+      "data/airmanual.pdf:74:3",
+      "data/airmanual.pdf:53:0",
+      "data/airmanual.pdf:71:2",
+      "data/airmanual.pdf:36:0"
+    ],
+    "rewritten": "How far can the display be opened?",
+    "refused": true,
+    "has_expected": false
+  },
+  {
+    "id": 6,
+    "type": "fact",
+    "question": "How do I start Apple Hardware Test?",
+    "expected_text": "holding down the D key",
+    "answer": "According to the context, to start Apple Hardware Test on your MacBook Air:\n\n1. Disconnect all external devices from your computer except the power adapter.\n2. Restart your MacBook Air while holding down the D key.\n3. When the Apple Hardware Test chooser screen appears, select the language for your location.\n4. Press the Return key or click the right arrow button.\n5. When the Apple Hardware Test main screen appears (after about 45 seconds), follow the onscreen instructions.",
+    "sources": [
+      "data/airmanual.pdf:43:0",
+      "data/airmanual.pdf:43:1",
+      "data/airmanual.pdf:4:0",
+      "data/airmanual.pdf:52:1",
+      "data/airmanual.pdf:55:0",
+      "data/airmanual.pdf:69:0",
+      "data/airmanual.pdf:64:3",
+      "data/airmanual.pdf:36:1"
+    ],
+    "rewritten": "How do I start Apple Hardware Test?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 7,
+    "type": "fact",
+    "question": "What free support and warranty come with the computer?",
+    "expected_text": "90 days of technical support and one year",
+    "answer": "According to the context, AppleCare Service and Support comes with the MacBook Air, providing 90 days of technical support and one year of hardware repair warranty coverage at an Apple Store retail location or an Apple-authorized repair center.",
+    "sources": [
+      "data/airmanual.pdf:71:1",
+      "data/airmanual.pdf:14:1",
+      "data/airmanual.pdf:71:0",
+      "data/airmanual.pdf:53:0",
+      "data/airmanual.pdf:69:0",
+      "data/airmanual.pdf:52:0",
+      "data/airmanual.pdf:69:1",
+      "data/airmanual.pdf:62:0"
+    ],
+    "rewritten": "What free support and warranty come with the computer?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 8,
+    "type": "fact",
+    "question": "How should I clean the screen?",
+    "expected_text": "cleaning cloth that came with your MacBook Air",
+    "answer": "To clean your MacBook Air screen, first shut down your MacBook Air and unplug the power adapter. Then use the cleaning cloth that came with your MacBook Air to wipe the screen. Do not spray liquid directly on the computer.",
+    "sources": [
+      "data/airmanual.pdf:60:2",
+      "data/airmanual.pdf:60:1",
+      "data/airmanual.pdf:40:0",
+      "data/airmanual.pdf:39:1",
+      "data/airmanual.pdf:63:0",
+      "data/airmanual.pdf:69:0",
+      "data/airmanual.pdf:57:0",
+      "data/airmanual.pdf:28:1"
+    ],
+    "rewritten": "How should I clean the screen?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 9,
+    "type": "unanswerable",
+    "question": "How much RAM does this MacBook Air have?",
+    "expected_text": "",
+    "answer": "I don't know.",
+    "sources": [
+      "data/airmanual.pdf:53:0",
+      "data/airmanual.pdf:42:0",
+      "data/airmanual.pdf:34:0",
+      "data/airmanual.pdf:43:0",
+      "data/airmanual.pdf:7:0",
+      "data/airmanual.pdf:41:2",
+      "data/airmanual.pdf:35:0",
+      "data/airmanual.pdf:52:1"
+    ],
+    "rewritten": "How much RAM does this MacBook Air have?",
+    "refused": true,
+    "has_expected": true
+  },
+  {
+    "id": 10,
+    "type": "unanswerable",
+    "question": "What is the price of the MacBook Air SuperDrive?",
+    "expected_text": "",
+    "answer": "I don't know.",
+    "sources": [
+      "data/airmanual.pdf:8:0",
+      "data/airmanual.pdf:18:0",
+      "data/airmanual.pdf:44:0",
+      "data/airmanual.pdf:49:0",
+      "data/airmanual.pdf:49:1",
+      "data/airmanual.pdf:35:0",
+      "data/airmanual.pdf:48:1",
+      "data/airmanual.pdf:53:0"
+    ],
+    "rewritten": "What is the price of the MacBook Air SuperDrive?",
+    "refused": true,
+    "has_expected": true
+  }
+]

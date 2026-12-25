@@ -39,7 +39,8 @@ def calculate_chunk_ids(chunks):
 
 #checks for folder if it exists, return it else, create chunks split embed it and save in local folder 
 def get_index(pdf_path, emb, index_root="indexes"):
-    folder = Path(index_root) / file_hash(pdf_path)
+    model = getattr(emb, "model_name", "test").split("/")[-1]  # model's short name
+    folder = Path(index_root) / f"{file_hash(pdf_path)}_{model}"
     if folder.exists():
         return FAISS.load_local(str(folder), emb, allow_dangerous_deserialization=True)
     chunks = calculate_chunk_ids(split_documents(load_documents(pdf_path)))

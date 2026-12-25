@@ -1,0 +1,107 @@
+[
+  {
+    "id": 3,
+    "type": "fact",
+    "question": "What hardware was used to train the models?",
+    "expected_text": "P100",
+    "reference_answer": "8 NVIDIA P100 GPUs",
+    "answer": "According to the context, the models were trained on one machine with 8 NVIDIA P100 GPUs.",
+    "sources": [
+      "data/attention.pdf:8:3",
+      "data/attention.pdf:1:2",
+      "data/attention.pdf:2:0",
+      "data/attention.pdf:6:2",
+      "data/attention.pdf:1:4",
+      "data/attention.pdf:1:5",
+      "data/attention.pdf:7:3",
+      "data/attention.pdf:6:1"
+    ],
+    "rewritten": "What hardware was used to train the models?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 4,
+    "type": "fact",
+    "question": "How long did it take to train the base model?",
+    "expected_text": "12 hours",
+    "reference_answer": "About 12 hours (100,000 steps)",
+    "answer": "According to the context, the training time for the base models was 12 hours.",
+    "sources": [
+      "data/attention.pdf:6:3",
+      "data/attention.pdf:6:2",
+      "data/attention.pdf:7:2",
+      "data/attention.pdf:7:1",
+      "data/attention.pdf:9:2",
+      "data/attention.pdf:0:2",
+      "data/attention.pdf:1:2",
+      "data/attention.pdf:5:1"
+    ],
+    "rewritten": "How long did it take to train the base model?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 11,
+    "type": "fact",
+    "question": "What value of label smoothing was used?",
+    "expected_text": "label smoothing",
+    "reference_answer": "0.1",
+    "answer": "The value of label smoothing used is \u03f5ls = 0.1 [30].",
+    "sources": [
+      "data/attention.pdf:7:0",
+      "data/attention.pdf:2:0",
+      "data/attention.pdf:6:3",
+      "data/attention.pdf:7:2",
+      "data/attention.pdf:8:1",
+      "data/attention.pdf:7:4",
+      "data/attention.pdf:3:0",
+      "data/attention.pdf:6:0"
+    ],
+    "rewritten": "What value of label smoothing was used?",
+    "refused": false,
+    "has_expected": true
+  },
+  {
+    "id": 14,
+    "type": "multi_chunk",
+    "question": "How does the paper encode the position of tokens, and why is it needed?",
+    "expected_text": "sine and cosine",
+    "reference_answer": "Sine and cosine positional encodings are added to the embeddings because the model has no recurrence or convolution to know order",
+    "answer": "The paper adds \"positional encodings\" to the input embeddings at the 5th position (y1,...,ym) of symbols one element at a time. This is done because, in order for the model to make use of the relative or absolute position of the tokens in the sequence, we must inject some information about the position of the tokens into the input embeddings.",
+    "sources": [
+      "data/attention.pdf:2:0",
+      "data/attention.pdf:6:0",
+      "data/attention.pdf:4:4",
+      "data/attention.pdf:1:5",
+      "data/attention.pdf:3:1",
+      "data/attention.pdf:1:0",
+      "data/attention.pdf:1:4",
+      "data/attention.pdf:4:3"
+    ],
+    "rewritten": "How does the paper encode the position of tokens, and why is it needed?",
+    "refused": false,
+    "has_expected": false
+  },
+  {
+    "id": 17,
+    "type": "multi_chunk",
+    "question": "Why does the paper argue self-attention is better than recurrent layers?",
+    "expected_text": "path length",
+    "reference_answer": "Lower per-layer complexity for typical n < d, more parallelization, and shorter paths between long-range dependencies",
+    "answer": "The context doesn't explicitly state why the paper argues that self-attention is better than recurrent layers. However, it mentions that one of the motivating factors for using self-attention is that attention mechanisms have become an integral part of compelling sequence modeling and translation models in various tasks, allowing modeling of dependencies without regard to their distance in the input or output sequences.\n\nAdditionally, the paper states that self-attention allows for significantly more parallelization and can reach a new state of the art in translation quality after being trained for as little as twelve hours on eight P100 GPUs. This suggests that the paper's argument is based on the ability of self-attention to improve computational performance and speed up training, rather than solely on theoretical advantages over recurrent layers.\n\nIt's also worth noting that the paper mentions that one of the desiderata they consider when designing their model is \"the amount of computation that can be parallelized, as measured by the minimum number of sequential operations required.\" This suggests that the paper's argument is based on the practical benefits of self-attention in terms of computational efficiency.",
+    "sources": [
+      "data/attention.pdf:3:1",
+      "data/attention.pdf:5:4",
+      "data/attention.pdf:5:2",
+      "data/attention.pdf:1:1",
+      "data/attention.pdf:6:1",
+      "data/attention.pdf:8:2",
+      "data/attention.pdf:6:0",
+      "data/attention.pdf:5:3"
+    ],
+    "rewritten": "Why does the paper argue self-attention is better than recurrent layers?",
+    "refused": false,
+    "has_expected": false
+  }
+]

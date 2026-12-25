@@ -7,7 +7,7 @@ from query import ask
 
 os.environ["HF_HUB_OFFLINE"] = "1"
 
-db=get_index("data/attention.pdf", embed())
+db=get_index("data/airmanual.pdf", embed())
 while True: 
     user_query=input('Ask anything or press E to end: ')
     if user_query.strip().lower() == 'e':

@@ -1,11 +1,9 @@
 import os
 os.environ["HF_HUB_OFFLINE"] = "1"
+from retrieval import hybrid_rerank
 
-from langchain_community.vectorstores import FAISS
 from langchain_ollama import ChatOllama
-from embeddings import embed
 
-db = FAISS.load_local("faiss_index", embed(), allow_dangerous_deserialization=True)
 llm = ChatOllama(model="llama3.2", temperature=0)
 
 
@@ -28,11 +26,12 @@ Standalone question:"""
 
 def ask(db, user_query):
     question = rewrite(user_query)
-    docs = db.similarity_search(question, k=8)
-    docs += [d for d in db.docstore._dict.values() if d.metadata["id"] in ("data\\attention.pdf:0:0", "data\\attention.pdf:0:1")]
+    docs = hybrid_rerank(db, question, k=8)
     context = "\n\n---\n\n".join(d.page_content for d in docs)
-    prompt = f"""The context contains excerpts from the user's paper. "This paper" or "the article" means that document. Never say it isn't provided.
-Answer using only the context below covering every relevant point. If the answer isn't there, say you don't know.
+    prompt = f"""You are answering questions about the user's document. The context below holds excerpts from it, and "this paper", "this document" or "the article" all mean that document.
+Answer using only the context, covering every relevant point. If the context has partial information, give what it says instead of refusing. Quote numbers exactly as written, and never calculate new values.
+Say "I don't know" only when the context has nothing relevant.
+
 Context:
 {context}
 
@@ -42,6 +41,6 @@ Question: {question}"""
         print(chunk.content, end="", flush=True)
         answer += chunk.content
     print()
-    print("Sources:", {d.metadata["id"] for d in docs})
-    print(f'Rewritten question {question}')
+    sources = [d.metadata["id"] for d in docs]
     history.append((user_query, answer)) #append user question and response in history
+    return {"answer": answer, "sources": sources, "rewritten": question}
